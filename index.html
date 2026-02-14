@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VikkDigitalStore⚡</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+body,html{
+    height:100%;
+    overflow-x:hidden;
+}
+
+/* VIDEO BACKGROUND */
+video{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    z-index:-2;
+}
+
+.overlay{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,0.65);
+    z-index:-1;
+}
+
+/* CONTAINER */
+.container{
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    padding:20px;
+    color:white;
+    text-align:center;
+}
+
+/* LOGO */
+.logo{
+    width:130px;
+    height:130px;
+    border-radius:50%;
+    object-fit:cover;
+    border:4px solid #00f0ff;
+    box-shadow:0 0 25px #00f0ff, 0 0 50px #ff00c8;
+    margin-bottom:20px;
+    animation:float 3s ease-in-out infinite;
+}
+
+@keyframes float{
+    0%{transform:translateY(0px);}
+    50%{transform:translateY(-12px);}
+    100%{transform:translateY(0px);}
+}
+
+/* TITLE */
+h1{
+    font-size:38px;
+    margin-bottom:5px;
+    background:linear-gradient(45deg,#00f0ff,#ff00c8);
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+}
+
+/* CARD */
+.card{
+    background:rgba(255,255,255,0.08);
+    backdrop-filter:blur(12px);
+    padding:25px;
+    border-radius:20px;
+    width:100%;
+    max-width:520px;
+    box-shadow:0 0 25px rgba(0,0,0,0.6);
+    margin-top:15px;
+}
+
+/* LIST */
+.list{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:10px;
+    margin-bottom:20px;
+}
+
+.plan{
+    padding:12px;
+    border-radius:12px;
+    background:rgba(255,255,255,0.1);
+    cursor:pointer;
+    transition:0.3s;
+    border:2px solid transparent;
+    font-weight:600;
+}
+
+.plan:hover{
+    background:rgba(0,255,255,0.2);
+    transform:scale(1.05);
+}
+
+.plan.active{
+    border:2px solid #00f0ff;
+    background:rgba(0,255,255,0.35);
+    box-shadow:0 0 15px #00f0ff;
+}
+
+/* INPUT */
+input{
+    width:100%;
+    padding:12px;
+    border:none;
+    border-radius:12px;
+    margin-bottom:15px;
+    outline:none;
+    font-size:14px;
+}
+
+/* BUTTON */
+button{
+    width:100%;
+    padding:14px;
+    border:none;
+    border-radius:15px;
+    font-weight:bold;
+    font-size:16px;
+    cursor:pointer;
+    background:linear-gradient(45deg,#00f0ff,#ff00c8);
+    color:white;
+    transition:0.3s;
+}
+
+button:hover{
+    transform:scale(1.07);
+    box-shadow:0 0 20px #ff00c8;
+}
+
+.footer{
+    margin-top:15px;
+    font-size:12px;
+    opacity:0.7;
+}
+</style>
+</head>
+<body>
+
+<!-- VIDEO BACKGROUND -->
+<video autoplay muted loop>
+    <source src="bg.mp4" type="video/mp4">
+</video>
+
+<div class="overlay"></div>
+
+<div class="container">
+
+    <!-- LOGO -->
+    <img src="vikk.jpg" class="logo" alt="Logo">
+
+    <h1>VikkDigitalStore⚡</h1>
+    <p>Panel Pterodactyl Murah & Cepat</p>
+
+    <div class="card">
+        <div class="list">
+            <div class="plan">1GB - 1K</div>
+            <div class="plan">2GB - 2K</div>
+            <div class="plan">3GB - 3K</div>
+            <div class="plan">4GB - 4K</div>
+            <div class="plan">5GB - 5K</div>
+            <div class="plan">6GB - 6K</div>
+            <div class="plan">7GB - 7K</div>
+            <div class="plan">8GB - 8K</div>
+            <div class="plan">9GB - 9K</div>
+            <div class="plan">10GB - 10K</div>
+            <div class="plan">UNLI - 11K</div>
+        </div>
+
+        <input type="text" id="username" placeholder="Masukkan Username Panel">
+
+        <button onclick="beli()">BELI SEKARANG</button>
+
+        <div class="footer">
+            Telegram: @vikkdigitalstore
+        </div>
+    </div>
+
+</div>
+
+<script>
+let selectedPlan = "";
+
+document.querySelectorAll(".plan").forEach(plan => {
+    plan.addEventListener("click", function(){
+        document.querySelectorAll(".plan").forEach(p => p.classList.remove("active"));
+        this.classList.add("active");
+        selectedPlan = this.innerText;
+    });
+});
+
+function beli(){
+    let username = document.getElementById("username").value.trim();
+
+    if(selectedPlan === ""){
+        alert("Pilih paket dulu!");
+        return;
+    }
+
+    if(username === ""){
+        alert("Masukkan username dulu!");
+        return;
+    }
+
+    let pesan = `Halo admin, saya mau beli panel:\n\nPaket: ${selectedPlan}\nUsername: ${username}`;
+    let url = "https://t.me/vikkdigitalstore?text=" + encodeURIComponent(pesan);
+
+    window.open(url, "_blank");
+}
+</script>
+
+</body>
+</html>
